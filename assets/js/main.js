@@ -123,3 +123,26 @@
   if (choice === 'allow') startAnalytics();
   else if (choice === null) show();
 })();
+
+// Photometric branding: replace the footer image only after its replacement loads.
+(function upgradeFooterBrand() {
+  for (const brand of document.querySelectorAll('.footer-brand')) {
+    const current = brand.querySelector('img');
+    if (!current || brand.classList.contains('has-dark-logo')) continue;
+    const next = new Image();
+    next.alt = current.alt;
+    next.className = current.className;
+    next.decoding = 'async';
+    next.onload = function () {
+      if (!next.naturalWidth || !next.naturalHeight || current.parentNode !== brand) return;
+      next.width = next.naturalWidth;
+      next.height = next.naturalHeight;
+      current.replaceWith(next);
+      brand.classList.add('has-dark-logo');
+    };
+    next.onerror = function () {
+      // Preserve the original light-background logo and its white backing.
+    };
+    next.src = new URL('logo-footer.png', current.src).href;
+  }
+})();

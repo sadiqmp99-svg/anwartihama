@@ -63,3 +63,46 @@
   .hero .hero-art img { border-radius: 8px; }
   .hero .hero-art .art-cap { font-size: .64rem; }
 }
+
+/* Photometric logo rollout: shared header and safe footer fallback. */
+.brand {
+  flex: 0 1 320px;
+  min-width: 0;
+  max-width: 320px;
+}
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 76px;
+  object-fit: contain;
+  object-position: left center;
+}
+.menu-toggle { flex: 0 0 auto; }
+.footer-brand { max-width: 100%; }
+.footer-brand img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+.footer-brand.has-dark-logo {
+  display: block;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+.footer-brand.has-dark-logo img {
+  width: 100%;
+  max-width: 285px;
+  height: auto;
+}
+@media (max-width: 1120px) {
+  .brand { max-width: 260px; }
+}
+@media (max-width: 640px) {
+  .brand { max-width: min(240px, calc(100% - 62px)); }
+  .brand img { max-height: 60px; }
+}
