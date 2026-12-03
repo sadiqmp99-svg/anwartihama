@@ -63,10 +63,3 @@
   .hero .hero-art img { border-radius: 8px; }
   .hero .hero-art .art-cap { font-size: .64rem; }
 }
-
-/* Photometric brand refresh: preserve existing design and responsive navigation. */
-.brand img { display:block; width:285px; max-width:100%; height:auto; max-height:none; object-fit:contain; }
-.footer-brand { display:inline-block; max-width:100%; background:transparent; border-radius:0; padding:0; margin-bottom:18px; }
-.footer-brand img { content:url("../images/logo-footer.png"); display:block; width:260px; max-width:100%; height:auto; aspect-ratio:5/1; object-fit:contain; }
-@media(max-width:960px){.brand img{width:240px;}}
-@media(max-width:640px){.brand img{width:222px;}}
