@@ -522,3 +522,87 @@
 @media print {
   .hero--estimator .hero-estimator { display: none; }
 }
+
+/* Homepage application-specific standards reference. */
+@media screen {
+  .lighting-reference {
+    min-width: 0;
+    align-self: center;
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+    padding: clamp(22px, 2.6vw, 32px);
+    border: 1px solid #cbdfe4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 14px 44px rgba(25,70,83,.055);
+  }
+  .lighting-reference .reference-kicker {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+    color: #006477; font-size: .68rem; font-weight: 700;
+    letter-spacing: .07em; text-transform: uppercase; line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .lighting-reference .reference-kicker svg { width: 18px; height: 18px; flex: none; }
+  .lighting-reference .reference-kicker-divider { width: 1px; height: 12px; background: #cbdfe4; }
+  .lighting-reference h3 {
+    color: #1b1f26; font-size: clamp(1.4rem, 2.1vw, 1.78rem);
+    letter-spacing: -.035em; line-height: 1.2; margin: 0 0 6px;
+  }
+  .lighting-reference .reference-standard { color: #526871; font-size: .8rem; margin: 0 0 18px; }
+  .lighting-reference .reference-select { margin: 0 0 15px; gap: 6px; }
+  .lighting-reference .reference-select label { color: #25343d; font-size: .82rem; }
+  .lighting-reference .reference-select select {
+    background: #f9fcfc; border-color: #b5cbd1; min-height: 46px;
+    font-size: .92rem; padding: 10px 12px; cursor: pointer;
+  }
+  .lighting-reference .reference-select select:disabled { cursor: default; opacity: .8; }
+  .lighting-reference .reference-metrics {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px;
+    margin: 0 0 13px;
+  }
+  .lighting-reference .reference-metrics > div {
+    display: grid; align-content: start; gap: 4px;
+    background: #edf8fa; border: 1px solid #d1e9ee; border-radius: 8px;
+    min-width: 0; padding: 13px 14px;
+  }
+  .lighting-reference .reference-metrics dt {
+    font-size: .77rem; color: #35454f; font-weight: 650; line-height: 1.4;
+  }
+  .lighting-reference .reference-metrics dd {
+    margin: 0; color: #006477; font-size: clamp(1.5rem,2.7vw,2rem);
+    line-height: 1.18; font-weight: 750; letter-spacing: -.035em;
+    font-variant-numeric: tabular-nums;
+  }
+  .lighting-reference .reference-metrics small {
+    font-size: .69rem; color: #526871; line-height: 1.4;
+  }
+  .lighting-reference .reference-context {
+    color: #35454f; font-size: .8rem; line-height: 1.5; margin: 0 0 8px;
+  }
+  .lighting-reference .reference-source {
+    color: #526871; font-size: .72rem; line-height: 1.55; margin: 0 0 9px;
+    overflow-wrap: anywhere;
+  }
+  .lighting-reference .reference-source a { color: #006477; text-decoration: underline; text-underline-offset: 2px; }
+  .lighting-reference .reference-note { color: #526871; font-size: .73rem; line-height: 1.55; margin: 0; }
+  .lighting-reference .reference-bottom {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px 16px; margin-top: 15px; padding-top: 12px; border-top: 1px solid #d8e5e8;
+  }
+  .lighting-reference .reference-bottom a { color: #006477; font-size: .8rem; font-weight: 700; }
+  .lighting-reference .reference-bottom a:hover { text-decoration: underline; }
+}
+@media screen and (max-width: 960px) {
+  .lighting-reference { max-width: 680px; }
+}
+@media screen and (max-width: 640px) {
+  .lighting-reference { padding: 20px; border-radius: 12px; }
+  .lighting-reference .reference-metrics { gap: 8px; }
+  .lighting-reference .reference-metrics > div { padding: 11px; }
+}
+@media screen and (max-width: 350px) {
+  .lighting-reference { padding: 16px; }
+  .lighting-reference .reference-metrics { grid-template-columns: 1fr; }
+}
+@media print { .lighting-reference .reference-select, .lighting-reference .reference-bottom { display: none; } }
