@@ -72,13 +72,13 @@
   const style = document.createElement('style');
   style.textContent = `
     #atlt-analytics-panel[hidden] { display:none !important; }
-    #atlt-analytics-panel { position:fixed; z-index:10000; bottom:20px; left:20px; width:min(395px,calc(100vw - 40px)); box-sizing:border-box; padding:18px; color:#082340; background:#fff; border:1px solid #d4a437; border-radius:12px; box-shadow:0 8px 28px #071a3340; font:inherit; }
-    #atlt-analytics-panel h2 { margin:0 0 7px; font-size:1.05rem; color:#082340; }
+    #atlt-analytics-panel { position:fixed; z-index:10000; bottom:20px; left:20px; width:min(395px,calc(100vw - 40px)); box-sizing:border-box; padding:18px; color:#1b1f26; background:#fff; border:1px solid #007d95; border-radius:12px; box-shadow:0 8px 28px #14191f40; font:inherit; }
+    #atlt-analytics-panel h2 { margin:0 0 7px; font-size:1.05rem; color:#1b1f26; }
     #atlt-analytics-panel p { margin:0 0 12px; font-size:.875rem; line-height:1.5; color:#334155; }
-    #atlt-analytics-panel a { color:#164b7a; text-decoration:underline; }
+    #atlt-analytics-panel a { color:#006477; text-decoration:underline; }
     #atlt-analytics-panel .atlt-consent-actions { display:flex; flex-wrap:wrap; gap:8px; }
-    #atlt-analytics-panel button { flex:1; border:1px solid #082340; background:#082340; color:#fff; border-radius:6px; font:inherit; font-size:.85rem; font-weight:600; padding:9px 10px; cursor:pointer; }
-    #atlt-analytics-panel button:focus-visible, #atlt-analytics-settings:focus-visible { outline:3px solid #d4a437; outline-offset:3px; }
+    #atlt-analytics-panel button { flex:1; border:1px solid #1b1f26; background:#1b1f26; color:#fff; border-radius:6px; font:inherit; font-size:.85rem; font-weight:600; padding:9px 10px; cursor:pointer; }
+    #atlt-analytics-panel button:focus-visible, #atlt-analytics-settings:focus-visible { outline:3px solid #007d95; outline-offset:3px; }
     #atlt-analytics-settings { background:none; border:0; padding:0; font:inherit; color:inherit; text-decoration:underline; cursor:pointer; }
     @media(max-width:600px) { #atlt-analytics-panel { bottom:76px; left:12px; width:calc(100vw - 24px); padding:14px; } }
   `;
