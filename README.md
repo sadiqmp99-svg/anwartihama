@@ -23,11 +23,11 @@ This is a static HTML/CSS/JavaScript website with 62 HTML pages, 12 detailed ser
 
 ## Contact settings
 
-- Email: sales@anwartihama.com
+- Email: info@anwartihama.com
 - Telephone: +966 56 299 6597
 - WhatsApp: https://wa.me/966562996597
 - Location: Dammam, Eastern Province, Saudi Arabia (no office address claimed)
-- Existing FormSubmit destination: https://formsubmit.co/sales@anwartihama.com
+- Existing FormSubmit destination: https://formsubmit.co/info@anwartihama.com
 - New subject: New Project Enquiry – Anwar Tihama Lighting Technologies
 - Success redirect: https://anwartihama.com/thanks.html
 
