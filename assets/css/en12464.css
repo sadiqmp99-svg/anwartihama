@@ -28,3 +28,23 @@
 .en-finder [data-en-error]{color:#9a3525}.en-finder [data-en-error]:empty{display:none}.en-static-table{margin-top:35px}.en-static-table th{white-space:normal}.en-static-table td{vertical-align:top}.en-static-table td:last-child{min-width:210px;font-size:.84rem}
 @media(max-width:800px){.en-app-grid,.en-guide .article-body .en-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.en-part-top{grid-template-columns:85px minmax(0,1fr)}.en-mf{grid-template-columns:1fr 1fr}.en-mf-result{grid-column:1/-1}}
 @media(max-width:540px){.en-part-grid,.en-app-grid,.en-guide .article-body .en-app-grid,.en-finder-fields,.en-mf{grid-template-columns:1fr}.en-app-card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:5px 13px}.en-app-card svg{grid-row:1/5;align-self:center}.en-app-card .en-arrow{margin-top:3px}.en-part-top{grid-template-columns:100px minmax(0,1fr)}.en-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.en-metric{padding:10px}.en-metric strong{font-size:1.35rem}.en-find-link{padding:15px;gap:9px}.en-find-icon{font-size:1.5rem}}
+
+/* Compact standards navigation; class and application guides remain public. */
+.standards-centre-grid .standards-centre-title{font-weight:650;color:#1b1f26}
+.standards-centre-links{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;font-size:.9rem;margin:18px 0 0}
+.road-class-nav{display:grid;gap:10px;margin:18px 0}
+.road-class-group{background:#fff;border:1px solid #d8e5e8;border-radius:10px;padding:14px}
+.road-class-group h3{font-size:1rem;margin:0 0 3px!important;color:#1b1f26}
+.road-class-group p{font-size:.8rem;color:#526871;margin:0 0 12px!important}
+.road-class-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.road-class-links a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 4px;border:1px solid #d8e5e8;border-radius:7px;background:#f2f7f8;color:#006477;font-size:.95rem;font-weight:700;text-decoration:none}
+.road-class-links a:hover,.road-tool-links a:hover{background:#e5f9fc;border-color:#68bac9;text-decoration:none}
+.road-class-links a:focus-visible,.road-tool-links a:focus-visible{outline:2px solid #006477;outline-offset:3px}
+.road-class-footnote{font-size:.8rem;color:#526871;margin:0!important}
+.road-class-row{scroll-margin-top:120px}
+tr.road-class-row:target>td{background:#e5f9fc;border-bottom:1px solid #68bac9}
+span.road-class-row:target{background:#e5f9fc;outline:1px solid #68bac9}
+.road-tool-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.road-tool-links a{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #d8e5e8;background:#fff;border-radius:8px;padding:14px;text-decoration:none;color:#006477}
+.road-tool-links strong,.road-tool-links small{display:block}.road-tool-links strong{font-size:.9rem}.road-tool-links small{font-size:.75rem;color:#526871;line-height:1.5;margin-top:4px}
+@media(max-width:540px){.road-class-links{grid-template-columns:repeat(3,minmax(0,1fr))}.road-tool-links{grid-template-columns:1fr}.standards-centre-links{display:block}.standards-centre-links a{display:block;margin:8px 0}.standards-centre-links>span{display:none}}
