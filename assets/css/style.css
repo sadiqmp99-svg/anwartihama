@@ -691,3 +691,19 @@
   .about-focus .about-principle { break-inside: avoid; display: flex; gap: 12px; }
   .about-focus .about-principle-number { font-weight: bold; }
 }
+
+/* Homepage — independent lighting engineering and geographical service coverage. */
+@media screen {
+  .hero.hero--light.hero--estimator h1 { font-size: clamp(2.25rem,3.35vw,3.25rem); line-height: 1.1; letter-spacing: -.045em; }
+  .hero.hero--light .hero-regions { margin-top: 25px; padding-top: 18px; border-top: 1px solid #d2e3e7; max-width: 590px; }
+  .hero.hero--light .hero-regions h2 { margin: 0 0 11px; font-size: .7rem; font-weight: 740; letter-spacing: .105em; text-transform: uppercase; line-height: 1.4; color: #006477; }
+  .hero-region-list { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; padding: 0; margin: 0; }
+  .hero-region-list li { display: flex; gap: 7px; align-items: center; min-width: 0; padding: 8px 9px; min-height: 40px; background: rgba(255,255,255,.82); border: 1px solid #d0e3e7; border-radius: 7px; color: #25343d; font-size: .77rem; font-weight: 580; line-height: 1.35; }
+  .hero-region-list li svg { width: 14px; height: 14px; flex: none; color: #007d95; }
+  .hero-region-list li span { min-width: 0; overflow-wrap: break-word; }
+  .hero.hero--light p.hero-region-base { max-width: none; font-size: .76rem; line-height: 1.5; color: #526871; margin: 11px 0 0; }
+  .topline .top-positioning { min-width: 0; line-height: 1.4; }
+}
+@media screen and (max-width: 960px) { .hero.hero--light.hero--estimator h1 { font-size: clamp(2.35rem,5.4vw,3.45rem); } }
+@media screen and (max-width: 640px) { .hero.hero--light.hero--estimator h1 { font-size: clamp(1.95rem,7.3vw,2.85rem); } .hero.hero--light .hero-regions { margin-top: 20px; padding-top: 15px; } .hero-region-list { grid-template-columns: repeat(2,minmax(0,1fr)); } .hero-region-list li { font-size: .76rem; } }
+@media print { .hero-region-list { padding-left: 1.3rem; } .hero-region-list svg { display: none; } }
