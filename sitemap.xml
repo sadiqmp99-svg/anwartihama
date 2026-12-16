@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://anwartihama.com/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://anwartihama.com/about.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://anwartihama.com/services.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://anwartihama.com/about.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anwartihama.com/services.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://anwartihama.com/services/lighting-design.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://anwartihama.com/services/architectural-lighting.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://anwartihama.com/services/hazardous-area-lighting.html</loc><lastmod>2026-12-06</lastmod></url>
@@ -58,7 +58,7 @@
   <url><loc>https://anwartihama.com/tools/solar-battery.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://anwartihama.com/tools/solar-panel.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://anwartihama.com/tools/power-density.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://anwartihama.com/contact.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://anwartihama.com/contact.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://anwartihama.com/knowledge/en-12464-1.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://anwartihama.com/knowledge/en-12464-2.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://anwartihama.com/knowledge/office-lighting.html</loc><lastmod>2026-12-05</lastmod></url>
@@ -81,4 +81,10 @@
   <url><loc>https://anwartihama.com/tools/ex-marking-decoder.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://anwartihama.com/portfolio.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://anwartihama.com/projects/al-zawad-engineering-office.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anwartihama.com/ar/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anwartihama.com/ar/about.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anwartihama.com/ar/services.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anwartihama.com/ar/portfolio.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anwartihama.com/ar/projects/al-zawad-engineering-office.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://anwartihama.com/ar/contact.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

@@ -11,6 +11,17 @@
   const form=document.querySelector('#enquiry-form');if(form)form.addEventListener('submit',e=>{if(!form.checkValidity()){e.preventDefault();form.reportValidity()}});
 })();
 
+
+// Phase 1: every English page can reach the Arabic site. Exact counterparts use static links.
+(function languageNavigation(){
+  if(document.documentElement.lang!=='en'||document.querySelector('.language-switch'))return;
+  const shell=document.querySelector('.site-header .nav-shell');
+  if(!shell)return;
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/css/bilingual.css?v=1';document.head.appendChild(css);
+  shell.classList.add('bilingual-nav');
+  const link=document.createElement('a');link.className='language-switch';link.href='/ar/';link.hreflang='ar';link.lang='ar';link.dir='rtl';link.textContent='العربية';link.title='Arabic homepage – this page is currently available in English';link.setAttribute('aria-label','Visit the Arabic homepage');shell.appendChild(link);
+})();
+
 // Optional Google Analytics 4 (basic opt-in consent).
 (function () {
   const id = 'G-L79T1HP0KV';
@@ -87,7 +98,10 @@
   panel.id = 'atlt-analytics-panel';
   panel.hidden = true;
   panel.setAttribute('aria-labelledby', 'atlt-consent-title');
-  panel.innerHTML = `<h2 id="atlt-consent-title">Website analytics preferences</h2>
+  const isArabic = document.documentElement.lang === 'ar';
+  panel.innerHTML = isArabic ? `<h2 id="atlt-consent-title">تفضيلات تحليلات الموقع</h2>
+    <p>هل تسمح باستخدام ملفات تعريف الارتباط الاختيارية لـ Google Analytics لفهم الصفحات المفيدة وتحسين الموقع؟ لن يؤثر اختيارك على إمكانية الوصول. <a href="/ar/privacy.html">إشعار الخصوصية</a>.</p>
+    <div class="atlt-consent-actions"><button type="button" data-choice="deny">رفض التحليلات</button><button type="button" data-choice="allow">السماح بالتحليلات</button></div>` : `<h2 id="atlt-consent-title">Website analytics preferences</h2>
     <p>May we use optional Google Analytics cookies to understand which pages are useful and improve this website? Your choice will not affect access. <a href="/privacy.html">Privacy notice</a>.</p>
     <div class="atlt-consent-actions"><button type="button" data-choice="deny">Decline analytics</button><button type="button" data-choice="allow">Allow analytics</button></div>`;
   document.body.appendChild(panel);
@@ -95,7 +109,7 @@
   const settings = document.createElement('button');
   settings.id = 'atlt-analytics-settings';
   settings.type = 'button';
-  settings.textContent = 'Analytics preferences';
+  settings.textContent = isArabic ? 'تفضيلات التحليلات' : 'Analytics preferences';
   settings.setAttribute('aria-controls', panel.id);
   settings.setAttribute('aria-expanded', 'false');
   const footer = document.querySelector('.footer-bottom span:last-child') || document.querySelector('footer');

@@ -1,0 +1,34 @@
+/* Bilingual navigation and Arabic right-to-left adaptation. */
+.language-switch{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;border:1px solid #b6d3d9;border-radius:7px;padding:8px 11px;color:#005d70;background:#f5fbfc;font-size:.85rem;font-weight:750;line-height:1.5;text-decoration:none}
+.language-switch:hover{background:#e3f8fb;text-decoration:none}
+.nav-shell.bilingual-nav{gap:15px}
+.en-label{font-size:.62em;font-weight:600;color:#657a82;vertical-align:middle}
+@media(min-width:961px) and (max-width:1210px){.bilingual-nav .brand{max-width:215px}.bilingual-nav .brand img{width:215px}.bilingual-nav .nav-links{gap:11px}.bilingual-nav .nav-links a:not(.btn){font-size:.78rem}.bilingual-nav .nav-links .btn{padding:10px 12px}.nav-shell.bilingual-nav{gap:10px}}
+@media(max-width:960px){.bilingual-nav .brand{margin-inline-end:auto;min-width:0;flex:1 1 auto;max-width:230px}.bilingual-nav .language-switch{order:2}.bilingual-nav .menu-toggle{order:3;flex:none}.bilingual-nav .nav-links{order:4}.nav-shell.bilingual-nav{gap:9px}}
+@media(max-width:480px){.bilingual-nav .brand img{width:min(190px,100%);height:auto}.language-switch{padding:7px 8px;font-size:.8rem}.bilingual-nav .menu-toggle{padding:8px}.bilingual-nav .menu-toggle svg{width:20px;height:20px}}
+html[dir=rtl] body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.83}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] h4,html[dir=rtl] .eyebrow,html[dir=rtl] .label,html[dir=rtl] .hero-regions h2{letter-spacing:0!important;text-transform:none;line-height:1.45}
+html[dir=rtl] h1{max-width:24ch;font-size:clamp(2.05rem,4.3vw,3.6rem)}
+html[dir=rtl] .hero.hero--light.hero--estimator h1{line-height:1.4;letter-spacing:0;font-size:clamp(1.9rem,3vw,3.25rem)}
+html[dir=rtl] .section-heading p,html[dir=rtl] .hero-copy p,html[dir=rtl] .lead{line-height:1.88}
+html[dir=rtl] .hero-region-list li{font-size:.82rem}
+html[dir=rtl] .hero-region-base,html[dir=rtl] .estimator-kicker,html[dir=rtl] .reference-kicker{letter-spacing:0;text-transform:none}
+html[dir=rtl] ul:not(.hero-region-list):not(.deliverables),html[dir=rtl] ol{padding-inline-start:1.3rem;padding-inline-end:0}
+html[dir=rtl] .textlink,html[dir=rtl] .pf-textlink{direction:rtl}
+html[dir=rtl] .pf-arrow{transform:scaleX(-1)}
+html[dir=rtl] .pf-table th,html[dir=rtl] .pf-table td,html[dir=rtl] th,html[dir=rtl] td{text-align:start}
+html[dir=rtl] .note,html[dir=rtl] .pf-caption-note{border-left:0;border-inline-start:3px solid #0faac4}
+html[dir=rtl] .pf-metric{border-right:0;border-inline-end:1px solid #43606b}
+html[dir=rtl] .pf-metric:last-child{border-inline-end:0}
+html[dir=rtl] .pf-enlarge{right:auto;left:10px}
+html[dir=rtl] .pf-image-credit{left:auto;right:14px}
+html[dir=rtl] .estimator-equation,html[dir=rtl] input[type=number],html[dir=rtl] input[type=email],html[dir=rtl] input[type=tel],html[dir=rtl] .pf-metric strong,html[dir=rtl] .reference-metrics dd{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .field input[type=number],html[dir=rtl] .field input[type=email],html[dir=rtl] .field input[type=tel]{text-align:right}
+html[dir=rtl] .footer-links a[dir=ltr]{text-align:right;unicode-bidi:isolate}
+html[dir=rtl] .float-contact{right:auto;left:20px}
+html[dir=rtl] .nav-links .en-label{color:#537680}
+html[dir=rtl] .nav-links a:not(.btn){font-size:.88rem}
+html[dir=rtl] .reference-metrics dt,html[dir=rtl] .estimator-result-label,html[dir=rtl] .reference-standard{letter-spacing:0}
+html[dir=rtl] #atlt-analytics-panel{left:auto!important;right:20px;text-align:right}
+@media(max-width:960px){html[dir=rtl] .nav-links a[aria-current=page]{border-left:0;border-inline-start:3px solid var(--gold);padding-left:7px;padding-inline-start:12px}html[dir=rtl] .pf-metric:nth-child(2){border-inline-end:0}}
+@media(max-width:600px){html[dir=rtl] .hero.hero--light.hero--estimator h1{font-size:clamp(1.85rem,6.5vw,2.65rem)}html[dir=rtl] .float-contact{right:auto;left:12px}html[dir=rtl] #atlt-analytics-panel{right:12px!important}html[dir=rtl] .reference-metrics dd{white-space:normal}}
