@@ -32,3 +32,10 @@ html[dir=rtl] .reference-metrics dt,html[dir=rtl] .estimator-result-label,html[d
 html[dir=rtl] #atlt-analytics-panel{left:auto!important;right:20px;text-align:right}
 @media(max-width:960px){html[dir=rtl] .nav-links a[aria-current=page]{border-left:0;border-inline-start:3px solid var(--gold);padding-left:7px;padding-inline-start:12px}html[dir=rtl] .pf-metric:nth-child(2){border-inline-end:0}}
 @media(max-width:600px){html[dir=rtl] .hero.hero--light.hero--estimator h1{font-size:clamp(1.85rem,6.5vw,2.65rem)}html[dir=rtl] .float-contact{right:auto;left:12px}html[dir=rtl] #atlt-analytics-panel{right:12px!important}html[dir=rtl] .reference-metrics dd{white-space:normal}}
+
+/* Arabic service-detail and industry pages. Preserve logical list alignment. */
+html[dir=rtl] .service-detail-list{padding-left:0;padding-inline-start:1.3rem}
+html[dir=rtl] .numbered,html[dir=rtl] ul.checklist{padding:0}
+html[dir=rtl] .industry-card .tags{justify-content:flex-start}
+html[dir=rtl] .article-body .note .en-label,html[dir=rtl] .side .en-label{font-size:.78em}
+html[dir=rtl] .service-detail-list li{overflow-wrap:anywhere}
