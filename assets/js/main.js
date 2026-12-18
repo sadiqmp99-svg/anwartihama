@@ -160,3 +160,14 @@
     next.src = new URL('logo-footer.png', current.src).href;
   }
 })();
+
+;(()=>{
+ const links=document.querySelector('footer .footer-links');
+ if(!links||links.querySelector('a[href$=".pdf"]'))return;
+ const ar=document.documentElement.lang==='ar';
+ const a=document.createElement('a');
+ a.href='/assets/documents/anwar-tihama-'+(ar?'ar':'en')+'.pdf';
+ a.target='_blank';a.rel='noopener';a.type='application/pdf';
+ a.textContent=ar?'عرض ملف الخدمات والإمكانات (PDF) ↗':'View capabilities (PDF) ↗';
+ links.append(a);
+})();

@@ -89,7 +89,7 @@
   settings.textContent = isArabic ? 'تفضيلات التحليلات' : 'Analytics preferences';
   settings.setAttribute('aria-controls', panel.id);
   settings.setAttribute('aria-expanded', 'false');
-  const footer = document.querySelector('footer small') || document.querySelector('footer');
+  const footer = document.querySelector('.footer-bottom span:last-child') || document.querySelector('footer');
   if (footer) { footer.appendChild(document.createTextNode(' \u00b7 ')); footer.appendChild(settings); }
   else { document.body.appendChild(settings); }
   function show() { panel.hidden = false; settings.setAttribute('aria-expanded', 'true'); }
