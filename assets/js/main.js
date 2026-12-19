@@ -187,3 +187,42 @@ document.querySelectorAll('a[href]').forEach(a=>{
  const row=document.createElement('div');row.style.cssText='display:flex;gap:20px;flex-wrap:wrap;margin:18px 0';
  for(const lang of ['en','ar']){const a=document.createElement('a');a.href=(lang==='ar'?'/ar':'')+'/guides/'+slug;a.lang=lang;a.className='textlink';a.textContent=lang==='ar'?'الدليل التفاعلي بالعربية':'Interactive guide & calculator →';row.append(a)}lead.after(row)
 })();
+
+;(()=>{
+const ar=document.documentElement.lang.startsWith('ar'),t=(a,b)=>ar?b:a,r=ar?'/ar/':'/',p=location.pathname.slice(r.length),dir=r+'industries/',img='/assets/atl/';
+const groups=[
+['Indoor lighting','الإنارة الداخلية',1,[['office-lighting-design','Offices','المكاتب'],['villa-lighting-design','Villas','الفلل'],['hospitality-retail-lighting','Retail & hospitality','التجزئة والضيافة'],['healthcare-lighting','Healthcare','الرعاية الصحية']]],
+['Outdoor lighting','الإنارة الخارجية','stadium',[['sports-lighting','Stadium & Sports Lighting','إنارة الملاعب والمنشآت الرياضية'],['street-lighting-design','Roads & parking','الطرق والمواقف'],['solar-street-lighting','Solar street lighting','إنارة الشوارع بالطاقة الشمسية'],['airport-terminal-lighting','Airports','المطارات']]],
+['Industrial lighting','الإنارة الصناعية',4,[['warehouse-lighting-design','Warehouses','المستودعات'],['industrial-lighting-design','Factories','المصانع'],['oil-gas-lighting','Oil & gas','النفط والغاز'],['hcis-fence-lighting-design','HCIS fence lighting','إنارة الأسوار وفق متطلبات HCIS']]]];
+const link=(url,title,on=false)=>`<a href="${url}" class="${on?'on':''}">${title}</a>`;
+const css=`:host{display:block;background:white;position:relative;z-index:90;color:#10202e;font:700 15px/1.5 M,Arial,sans-serif}
+*{box-sizing:border-box}a,button{color:inherit;text-decoration:none;font:inherit}button{border:0;cursor:pointer;background:transparent;padding:0}a:hover,button:hover,.on{color:#00758a}a:focus-visible,button:focus-visible{outline:3px solid #00a4bc;outline-offset:3px}.bar,nav,.pair,.end{display:flex;align-items:center}.bar{width:min(92%,1380px);margin:auto;min-height:82px;justify-content:space-between;gap:12px}.logo{display:block;width:clamp(145px,15vw,210px)}nav{gap:clamp(14px,1.8vw,34px)}.end{gap:18px}.contact{background:#10202e;color:white;padding:13px 18px;border-radius:7px}.contact:hover{background:#006c80;color:white}.on{box-shadow:0 3px #11bfd6;padding-block:8px}.pair button{min-height:42px;padding-inline:6px}.pair button:after{content:"";display:inline-block;width:6px;height:6px;transform:translateY(-3px) rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin-inline:5px}.pair button[aria-expanded=true]:after{transform:rotate(225deg)}.panel,nav>.contact,.burger{display:none}.panel{position:absolute;top:100%;background:white;padding:22px;box-shadow:0 16px 28px #00284026;border-top:3px solid #13cde7;border-radius:0 0 14px 14px;max-height:calc(100dvh - 92px);overflow:auto}.mega{width:min(920px,96%);left:50%;transform:translateX(-50%);grid-template-columns:repeat(3,1fr);gap:18px 24px}.resources{inset-inline-end:20%;width:255px}.panel img{width:100%;height:108px;object-fit:cover;border-radius:9px}.panel strong{display:block;font-size:17px;margin:8px 0}.panel a{display:block;padding:6px 0;font-weight:500}.panel a:hover{text-decoration:underline}.panel>a.all{grid-column:1/-1;color:#00758a;border-top:1px solid #dae5e9;padding-top:14px;font-weight:bold}.pair:has([aria-expanded=true])>.panel{display:grid}.burger{font-size:24px;min-width:40px}
+@media(max-width:1020px){.bar{min-height:68px}.burger{display:block}nav{display:none;position:absolute;inset:100% 0 auto;background:white;padding:16px 5%;max-height:calc(100dvh - 70px);overflow:auto;box-shadow:0 15px 25px #001a3022}nav.open{display:grid;gap:5px}nav>a{padding-block:10px}.pair{flex-wrap:wrap;justify-content:space-between}.pair button{min-width:48px}.panel{position:static;transform:none;width:100%;max-height:none;box-shadow:none;grid-template-columns:1fr;padding:12px;background:#f4fafb}.panel img{height:82px}.panel a{padding-block:10px}.on{box-shadow:none}.end{gap:10px}}
+@media(max-width:530px){.end .contact{display:none}nav>.contact{display:block}.logo{width:min(43vw,165px)}}`;
+let host,root;
+function mount(){
+ const old=document.querySelector('header.site-header,#site>header,body>header');if(!old)return;
+ let swap=old.querySelector('a.swap,a.lang,a.language-switch,a[hreflang]')||document.createElement('a');
+ if(!swap.getAttribute('href'))swap.href=ar?'/':'/ar/';
+ swap.className='language';swap.textContent=t('العربية','English');
+ host=document.createElement('atl-header');host.setAttribute('role','banner');root=host.attachShadow({mode:'open'});
+ const contact=link(r+'contact.html',t('Contact us','تواصل معنا')).replace('class=""','class="contact"');
+ root.innerHTML=`<style>${css}</style><div class="bar"><a href="${r}"><img class="logo" src="${img}logo.png" alt="Anwar Tihama"></a>
+ <nav id="links">${link(r,t('Home','الرئيسية'),!p||p==='index.html')}${link(r+'services.html',t('Services','الخدمات'),p.startsWith('services'))}
+ <div class="pair">${link(r+'industries.html',t('Industries','القطاعات'),p.startsWith('industries'))}<button aria-expanded="false" aria-controls="industries" aria-label="${t('Browse industries','تصفح القطاعات')}"></button>
+ <div class="panel mega" id="industries">${groups.map(([en,arab,photo,items])=>`<div><img loading="lazy" alt="" src="${img+photo}.webp"><strong>${t(en,arab)}</strong>${items.map(([slug,a,b])=>link(dir+slug+'.html',t(a,b))).join('')}</div>`).join('')}${link(r+'industries.html',t('View all industries →','عرض جميع القطاعات ←')).replace('class=""','class="all"')}</div></div>
+ ${link(r+'portfolio.html',t('Projects','المشاريع'),/^(portfolio|projects)/.test(p))}
+ <div class="pair"><button aria-controls="resources" aria-expanded="false">${t('Resources','المصادر')}</button><div id="resources" class="panel resources">
+ ${link(r+'standards.html',t('Lighting standards','معايير الإنارة'))}${link(r+'knowledge.html',t('Knowledge centre','مركز المعرفة'))}${link(ar?'/ar/#tools':'/tools/index.html',t('Lighting calculators','حاسبة الإنارة'))}${link('/assets/documents/anwar-tihama-'+t('en','ar')+'.pdf',t('Capabilities (PDF)','القدرات (PDF)'))}</div></div>
+ ${link(r+'about.html',t('About','من نحن'),p==='about.html')}${contact}</nav>
+ <div class="end">${contact}<button class="burger" aria-label="${t('Menu','القائمة')}" aria-controls="links" aria-expanded="false">☰</button></div></div>`;
+ root.querySelector('.end').prepend(swap);old.replaceWith(host);
+ root.onclick=e=>{let b=e.target.closest('button');if(!b){if(e.target.closest('a'))close();return}
+ let open=b.getAttribute('aria-expanded')!=='true';close(b.className==='burger');b.setAttribute('aria-expanded',String(open));if(b.className==='burger')root.querySelector('nav').classList.toggle('open',open)};
+}
+function close(all=true){if(!root)return;root.querySelectorAll(all?'button':'.pair button').forEach(b=>b.setAttribute('aria-expanded','false'));if(all)root.querySelector('nav').classList.remove('open')}
+document.addEventListener('click',e=>{if(e.target!==host)close()});
+document.addEventListener('focusin',e=>{if(e.target!==host)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root){let b=root.querySelector('.pair [aria-expanded=true]')||root.querySelector('.burger[aria-expanded=true]');if(b){close(b.className==='burger');b.focus()}}});
+mount();let site=document.getElementById('site');if(site)new MutationObserver(mount).observe(site,{childList:true});
+})();
