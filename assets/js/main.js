@@ -171,3 +171,11 @@
  a.textContent=ar?'عرض ملف الخدمات والإمكانات (PDF) ↗':'View capabilities (PDF) ↗';
  links.append(a);
 })();
+
+;(()=>{if(document.documentElement.lang!=='ar')return;
+document.querySelectorAll('a[href]').forEach(a=>{
+ if(a.origin!==location.origin||!['/standards.html','/knowledge.html'].includes(a.pathname))return;
+ a.pathname='/ar'+a.pathname;a.hreflang='ar';a.removeAttribute('title');
+ a.querySelectorAll('small,.lang-note').forEach(x=>x.remove());
+ a.textContent=a.textContent.replace(/\s*\(?(?:بالإنجليزية|EN)\)?\s*$/,'');
+})})();
