@@ -81,7 +81,7 @@ function render(){
  <div class="workspace"><section class="params"><div class="row"><h2>${t('Design inputs','مدخلات التصميم')}</h2><button onclick="resetTool()">${t('Reset','إعادة ضبط')} ↺</button></div>
  <div class="inputs">${inputsHTML()}</div>
  ${ex?`<div class="controls"><button class="btn" onclick="example(false)">${t('Gas example','مثال غاز')}</button><button class="btn" onclick="example(true)">${t('Dust example','مثال غبار')}</button></div>`:
- `<div class="compareBtns"><button id="pin" class="btn" onclick="saveRef()">${pin[id]?t('Replace baseline','تحديث المرجع'):t('Save as baseline','حفظ كمرجع للمقارنة')}</button>${pin[id]?`<button onclick="restoreRef()">${t('Restore','استعادة')}</button><button onclick="delete pin[id];render()">${t('Clear','مسح')}</button>`:''}</div><p class="help">${pin[id]?t('Change inputs to compare the new result with the saved baseline.','غيّر المدخلات لمقارنة النتيجة بالمرجع المحفوظ.'):t('Save a baseline, then edit the values to compare two options in this session.','احفظ القيم المرجعية ثم عدّل المدخلات لمقارنة خيارين خلال الجلسة الحالية.')}</p>`}</section>
+ `<div class="compareBtns"><button id="pin" class="btn" onclick="saveRef()">${pin[id]?t('Replace baseline','تحديث المرجع'):t('Save as baseline','حفظ كمرجع للمقارنة')}</button>${pin[id]?`<button onclick="restoreRef()">${t('Restore','استعادة')}</button><button onclick="clearToolRef()">${t('Clear','مسح')}</button>`:''}</div><p class="help">${pin[id]?t('Change inputs to compare the new result with the saved baseline.','غيّر المدخلات لمقارنة النتيجة بالمرجع المحفوظ.'):t('Save a baseline, then edit the values to compare two options in this session.','احفظ القيم المرجعية ثم عدّل المدخلات لمقارنة خيارين خلال الجلسة الحالية.')}</p>`}</section>
  <section id="live" aria-live="polite"></section></div>
  <div class="support"><div><h2>${ex?t('Reading the marking','قراءة الرمز'):t('Calculation method','طريقة الحساب')}</h2><div class="formula">${d[5]}</div><p>${L(d[6])}</p><div class="ref">${t('Reference to review','مرجع للمراجعة')} &nbsp; · &nbsp; ${L(d[7])}</div></div>
  <div class="example"><h2>${t('Worked example','مثال محلول')}</h2><div class="formula">${d[8]}</div><button onclick="resetTool();$('.inputs').scrollIntoView({block:'center'})">${t('Load example','استخدام المثال')} ${arrow()}</button></div></div>
@@ -109,7 +109,7 @@ function note(){return t('For preliminary estimates. Verify project criteria and
 function inputsHTML(){return values[id].map((v,i)=>{
  let ex=id===9,k=keys(id)[i],f=fields[k],label=ex?(i?t('Certificate number (optional)','رقم الشهادة (اختياري)'):t('Ex marking','رمز الحماية Ex')):L(f[0]);
  if(id===4&&i>=3)label=t('Proposed · ','المقترح · ')+label;
- return `<label class="${ex?'full':''}">${label}<span class="field" dir="ltr"><input aria-label="${label}" type="${ex?'text':'number'}" ${ex?'maxlength="160"':'step="any"'} value="${esc(v)}" oninput="values[id][${i}]=this.value;update()"><span>${ex?'':f[1]}</span></span></label>`
+ return `<label class="${ex?'full':''}">${label}<span class="field" dir="ltr"><input aria-label="${label}" type="${ex?'text':'number'}" ${ex?'maxlength="160"':'step="any"'} value="${esc(v)}" oninput="editTool(${i},this.value)"><span>${ex?'':f[1]}</span></span></label>`
 }).join('')}
 function resetTool(){values[id]=defaults(id);render()}
 function example(dust){values[9]=[dust?'II 2D Ex tb IIIC T85°C Db':'Ex db IIC T4 Gb',''];render()}
@@ -341,6 +341,9 @@ function update(){valid=false;$('#print').disabled=true;if(id!==9)$('#pin').disa
 valid=true;$('#print').disabled=false;$('#pin').disabled=false;
 $('#live').innerHTML=`<div class="kicker">${L(['Estimated quantity|العدد التقديري','Uniformity ratio|نسبة التجانس','Power density|كثافة القدرة','Annual energy use|الاستهلاك السنوي','Annual energy saved|التوفير السنوي للطاقة','Annual cost savings|التوفير السنوي للتكلفة','Simple payback|فترة الاسترداد','Nominal capacity|السعة الاسمية','Minimum array estimate|الحد الأدنى التقديري'][id])}</div><div class="big"><bdi dir="ltr">${fmt(n)}</bdi> <small>${unit(id)}</small></div>${compare(n)}${diagram(id,n,v)}<div class="trace" dir="ltr">${trace(v)} ≈ ${fmt(n)}</div>`
 }
+
+function editTool(index,value){values[id][index]=value;update()}
+function clearToolRef(){delete pin[id];render()}
 
 function navigate(){
  ar=Number(document.documentElement.lang==='ar')
