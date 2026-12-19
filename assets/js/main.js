@@ -179,3 +179,11 @@ document.querySelectorAll('a[href]').forEach(a=>{
  a.querySelectorAll('small,.lang-note').forEach(x=>x.remove());
  a.textContent=a.textContent.replace(/\s*\(?(?:بالإنجليزية|EN)\)?\s*$/,'');
 })})();
+
+;(()=>{
+ const slug=location.pathname.split('/').pop();
+ if(!location.pathname.startsWith('/knowledge/')||!["dialux-study.html", "warehouse-lighting.html", "lighting-fundamentals.html", "lux-levels.html", "glare-maintenance.html", "colour-and-optics.html", "ip-ik.html", "led-testing.html", "photometric-files.html", "street-pole-spacing.html", "facade-lighting.html", "emergency-lighting.html", "workplace-standards.html", "road-lighting-classes.html", "hcis-lighting.html", "iec-60079.html", "hazardous-zones.html", "gas-dust-groups.html", "ex-certification.html", "ex-selection.html", "dali-design.html", "dali-schedule.html", "smart-street-lighting.html", "lighting-controls.html", "solar-lighting.html", "solar-sizing.html", "solar-controllers.html", "lighting-survey.html", "energy-and-payback.html", "electrical-lighting.html", "tender-documentation.html"].includes(slug))return;
+ const lead=document.querySelector('main h1');if(!lead)return;
+ const row=document.createElement('div');row.style.cssText='display:flex;gap:20px;flex-wrap:wrap;margin:18px 0';
+ for(const lang of ['en','ar']){const a=document.createElement('a');a.href=(lang==='ar'?'/ar':'')+'/guides/'+slug;a.lang=lang;a.className='textlink';a.textContent=lang==='ar'?'الدليل التفاعلي بالعربية':'Interactive guide & calculator →';row.append(a)}lead.after(row)
+})();
