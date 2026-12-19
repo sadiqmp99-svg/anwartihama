@@ -131,6 +131,10 @@ const css=`:host{display:block;background:white;position:relative;z-index:90;col
 @media(max-width:530px){.end .contact{display:none}nav>.contact{display:block}.logo{width:min(43vw,165px)}}`;
 let host,root;
 function mount(){
+ if(ar)document.querySelectorAll('a[href="/tools/index.html"],a[href="/tools/fixture-quantity.html"]').forEach(el=>{
+ el.href='/ar'+el.pathname;el.removeAttribute('hreflang');el.textContent=el.textContent.replace(' (بالإنجليزية)','')
+ });
+
  const old=document.querySelector('header.site-header,#site>header,body>header');if(!old)return;
  let swap=old.querySelector('a.swap,a.lang,a.language-switch,a[hreflang]')||document.createElement('a');
  if(!swap.getAttribute('href'))swap.href=ar?'/':'/ar/';
@@ -143,7 +147,7 @@ function mount(){
  <div class="panel mega" id="industries">${groups.map(([en,arab,photo,items])=>`<div><img loading="lazy" alt="" src="${img+photo}.webp"><strong>${t(en,arab)}</strong>${items.map(([slug,a,b])=>link(dir+slug+'.html',t(a,b))).join('')}</div>`).join('')}${link(r+'industries.html',t('View all industries →','عرض جميع القطاعات ←')).replace('class=""','class="all"')}</div></div>
  ${link(r+'portfolio.html',t('Projects','المشاريع'),/^(portfolio|projects)/.test(p))}
  <div class="pair"><button aria-controls="resources" aria-expanded="false">${t('Resources','المصادر')}</button><div id="resources" class="panel resources">
- ${link(r+'standards.html',t('Lighting standards','معايير الإنارة'))}${link(r+'knowledge.html',t('Knowledge centre','مركز المعرفة'))}${link(ar?'/ar/#tools':'/tools/index.html',t('Lighting calculators','حاسبة الإنارة'))}${link('/assets/documents/anwar-tihama-'+t('en','ar')+'.pdf',t('Capabilities (PDF)','القدرات (PDF)'))}</div></div>
+ ${link(r+'standards.html',t('Lighting standards','معايير الإنارة'))}${link(r+'knowledge.html',t('Knowledge centre','مركز المعرفة'))}${link(r+'tools/index.html',t('Lighting toolbox','أدوات هندسة الإضاءة'))}${link('/assets/documents/anwar-tihama-'+t('en','ar')+'.pdf',t('Capabilities (PDF)','القدرات (PDF)'))}</div></div>
  ${link(r+'about.html',t('About','من نحن'),p==='about.html')}${contact}</nav>
  <div class="end">${contact}<button class="burger" aria-label="${t('Menu','القائمة')}" aria-controls="links" aria-expanded="false">☰</button></div></div>`;
  root.querySelector('.end').prepend(swap);old.replaceWith(host);
