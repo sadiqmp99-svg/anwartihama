@@ -147,8 +147,8 @@ function mount(){
  ${link(r+'about.html',t('About','من نحن'),p==='about.html')}${contact}</nav>
  <div class="end">${contact}<button class="burger" aria-label="${t('Menu','القائمة')}" aria-controls="links" aria-expanded="false">☰</button></div></div>`;
  root.querySelector('.end').prepend(swap);old.replaceWith(host);
- root.onclick=e=>{let b=e.target.closest('button');if(!b){if(e.target.closest('a'))close();return}
- let open=b.getAttribute('aria-expanded')!=='true';close(b.className==='burger');b.setAttribute('aria-expanded',String(open));if(b.className==='burger')root.querySelector('nav').classList.toggle('open',open)};
+ root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b){if(e.target.closest('a'))close();return}
+ let open=b.getAttribute('aria-expanded')!=='true';close(b.className==='burger');b.setAttribute('aria-expanded',String(open));if(b.className==='burger')root.querySelector('nav').classList.toggle('open',open)});
 }
 function close(all=true){if(!root)return;root.querySelectorAll(all?'button':'.pair button').forEach(b=>b.setAttribute('aria-expanded','false'));if(all)root.querySelector('nav').classList.remove('open')}
 document.addEventListener('click',e=>{if(e.target!==host)close()});

@@ -34,4 +34,4 @@ function closeMenu(){if(!$('#toggle'))return;$('nav').classList.remove('open');$
 $('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',$('nav').classList.toggle('open'));document.addEventListener('click',e=>{if(e.target.closest('nav a')||!e.target.closest('header'))closeMenu();if($('nav details')&&!e.target.closest('nav details'))$('nav details').open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 
 
-Object.assign(window,{estimate,view,showDetail,slide,closeMenu});</script><script defer src="/assets/atl/consent.js?v=5"></script></body></html>
+Object.assign(window,{estimate,view,showDetail,slide,closeMenu});</script><script defer src="/assets/atl/consent.js?v=6"></script></body></html>
